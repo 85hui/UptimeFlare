@@ -35,7 +35,7 @@ const workerConfig: WorkerConfig = {
       name: '104 VPS',
       method: 'TCP_PING',
       // 改成真实 IP：104.225.144.<后缀>
-      target: '104.225.146.252:443',
+      target: '104.225.146.252:28063',
 
       timeout: 5000,
     },
