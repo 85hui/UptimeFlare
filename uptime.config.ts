@@ -36,7 +36,7 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       // 改成真实 IP：104.225.144.<后缀>
       target: 'https://104.225.146.252',
-      expectedCodes: [200],
+      expectedCodes: [200, 403],
       timeout: 5000,
     },
     
@@ -46,7 +46,7 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       // 改成你的 NodeWarden 自定义域名
       target: 'https://node.999895.xyz',
-      expectedCodes: [200, 403],
+      expectedCodes: [200],
       timeout: 10000,
     },
   ],
