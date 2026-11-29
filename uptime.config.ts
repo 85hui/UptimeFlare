@@ -36,7 +36,7 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       // 改成真实 IP：104.225.144.<后缀>
       target: 'https://104.225.146.252',
-      expectedCodes: [200, 403],
+      expectedCodes: [403],
       timeout: 5000,
     },
     
