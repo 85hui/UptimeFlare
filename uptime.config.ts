@@ -46,7 +46,7 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       // 改成你的 NodeWarden 自定义域名
       target: 'https://node.999895.xyz',
-      expectedCodes: [200],
+      expectedCodes: [200, 403],
       timeout: 10000,
     },
   ],
