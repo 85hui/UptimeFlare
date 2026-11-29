@@ -27,7 +27,7 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       // 改成真实 IP：144.34.224.<后缀>
       target: 'https://999895.xyz',
-
+      expectedCodes: [200],
       timeout: 5000,
     },
     {
@@ -35,8 +35,8 @@ const workerConfig: WorkerConfig = {
       name: '104 VPS',
       method: 'GET',
       // 改成真实 IP：104.225.144.<后缀>
-      target: 'https://104.225.146.252:443',
-
+      target: 'https://104.225.146.252',
+      expectedCodes: [200],
       timeout: 5000,
     },
     
