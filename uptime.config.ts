@@ -71,7 +71,8 @@ const workerConfig: WorkerConfig = {
         title: 'UptimeFlare',
         body: '$MSG',
         group: 'UptimeFlare',
-        level: 'action',
+       // level: 'critical',
+        level: 'action'
       },
       // [Optional] 调用 webhook 的超时，毫秒，默认 5000
       timeout: 10000,
