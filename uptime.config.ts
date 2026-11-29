@@ -1,134 +1,89 @@
-// This is a simplified example config file for quickstart
-// Some not frequently used features are omitted/commented out here
-// For a full-featured example, please refer to `uptime.config.full.ts`
+// UptimeFlare 配置 - 按 obito 的监控清单写，全部用占位符，手动改真实值
+// 来源：上游简化版 uptime.config.ts，通知已改成 Bark，不用 Telegram
+// 部署：把这个文件放到你自己的 UptimeFlare 仓库根目录，覆盖原有的 uptime.config.ts，push 后 GitHub Actions 自动部署
 
 // Don't edit this line
 import { MaintenanceConfig, PageConfig, WorkerConfig } from './types/config'
 
 const pageConfig: PageConfig = {
-  // Title for your status page
-  title: "lyc8503's Status Page",
-  // Links shown at the header of your status page, could set `highlight` to `true`
-  links: [
-    { link: 'https://github.com/lyc8503', label: 'GitHub' },
-    { link: 'https://blog.lyc8503.net/', label: 'Blog' },
-    { link: 'mailto:me@lyc8503.net', label: 'Email Me', highlight: true },
-  ],
+  // 状态页标题
+  title: "My Status Page",
+  // 状态页右上角的链接，不需要就留空数组
+  links: [],
 }
 
 const workerConfig: WorkerConfig = {
+  // 状态页不想公开就加这个，不加就是公开页
+  // 格式：'用户名:密码'，改成你自己的
+  passwordProtection: 'hatbox:dmWuRC8C0dRfa&yYFXn5',
+
   // Define all your monitors here
   monitors: [
-    // Example HTTP Monitor
     {
-      // `id` should be unique, history will be kept if the `id` remains constant
-      id: 'foo_monitor',
-      // `name` is used at status page and callback message
-      name: 'My API Monitor',
-      // `method` should be a valid HTTP Method
-      method: 'GET',
-      // `target` is a valid URL
-      target: 'https://example.com',
-      // [OPTIONAL] `tooltip` is ONLY used at status page to show a tooltip
-      tooltip: 'This is a tooltip for this monitor',
-      // [OPTIONAL] `statusPageLink` is ONLY used for clickable link at status page
-      statusPageLink: 'https://example.com',
-      // [OPTIONAL] `expectedCodes` is an array of acceptable HTTP response codes, if not specified, default to 2xx
-      expectedCodes: [200],
-      // [OPTIONAL] `timeout` in millisecond, if not specified, default to 10000
-      timeout: 10000,
-      // [OPTIONAL] headers to be sent
-      headers: {
-        'User-Agent': 'Uptimeflare',
-        Authorization: 'Bearer YOUR_TOKEN_HERE',
-      },
-      // [OPTIONAL] body to be sent (require POST/PUT/PATCH method)
-      // body: 'Hello, world!',
-      // [OPTIONAL] if specified, the response must contains the keyword to be considered as operational.
-      // responseKeyword: 'success',
-      // [OPTIONAL] if specified, the response must NOT contains the keyword to be considered as operational.
-      // responseForbiddenKeyword: 'bad gateway',
-      // [OPTIONAL] if specified, will call the check proxy to check the monitor, mainly for geo-specific checks
-      // refer to docs https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup before setting this value
-      // currently supports `worker://`, `globalping://` and `http(s)://` proxies
-      // checkProxy: 'worker://weur',
-      // [OPTIONAL] if true, the check will fallback to local if the specified proxy is down
-      // checkProxyFallback: true,
-    },
-    // Example TCP Monitor
-    {
-      id: 'test_tcp_monitor',
-      name: 'Example TCP Monitor',
-      // `method` should be `TCP_PING` for tcp monitors
+      // `id` 唯一，改了 id 历史就断了，定好别乱改
+      id: 'vps-144',
+      name: '144 VPS',
+      // TCP 监控只测端口通不通，不测服务本身
       method: 'TCP_PING',
-      // `target` should be `host:port` for tcp monitors
-      target: '1.2.3.4:22',
-      tooltip: 'My production server SSH',
-      statusPageLink: 'https://example.com',
+      // 改成真实 IP：144.34.224.<后缀>
+      target: '144.34.224.59:443',
       timeout: 5000,
     },
-  ],
-  // [Optional] Notification settings
-  notification: {
-    // [Optional] Notification webhook settings, if not specified, no notification will be sent
-    // More info at Wiki: https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification
-    webhook: {
-      // [Required] webhook URL (example: Telegram Bot API)
-      url: 'https://bark.oobito.dpdns.org/HRz9XLUtyrLmd2/WwwSPRFqs8CuAeY6GwowZp/',
-      // [Optional] HTTP method, default to 'GET' for payloadType=param, 'POST' otherwise
-      // method: 'POST',
-      // [Optional] headers to be sent
-      // headers: {
-      //   foo: 'bar',
-      // },
-      // [Required] Specify how to encode the payload
-      // Should be one of 'param', 'json' or 'x-www-form-urlencoded'
-      // 'param': append url-encoded payload to URL search parameters
-      // 'json': POST json payload as body, set content-type header to 'application/json'
-      // 'x-www-form-urlencoded': POST url-encoded payload as body, set content-type header to 'x-www-form-urlencoded'
-      payloadType: 'x-www-form-urlencoded',
-      // [Required] payload to be sent
-      // $MSG will be replaced with the human-readable notification message
-      payload: {
-        chat_id: 12345678,
-        text: '$MSG',
-      },
-      // [Optional] timeout calling this webhook, in millisecond, default to 5000
+    {
+      id: 'vps-104',
+      name: '104 VPS',
+      method: 'TCP_PING',
+      // 改成真实 IP：104.225.144.<后缀>
+      target: '104.225.146.252:443',
+      timeout: 5000,
+    },
+    
+    {
+      id: 'nodewarden',
+      name: 'NodeWarden',
+      method: 'GET',
+      // 改成你的 NodeWarden 自定义域名
+      target: 'https://node.999895.xyz',
+      expectedCodes: [200],
       timeout: 10000,
     },
-    // [Optional] timezone used in notification messages, default to "Etc/GMT"
+  ],
+
+  // [Optional] Notification settings
+  notification: {
+    // Bark 通知，不用 Telegram
+    // Bark API：POST https://api.day.app/<key>，JSON body 里 body/title/group 等字段
+    // 自建 bark-server 就把 api.day.app 换成你自己的地址，key 照样拼在 URL 里
+    // webhook 可以是单个对象，也可以是数组（多个 Bark key 就写成 [ {...}, {...} ]）
+    webhook: {
+      // [Required] <你的 Bark key> 改成 Bark App 里那个 22 位 key，别泄露
+      url: 'https://bark.oobito.dpdns.org/HRz9XLUtyrLmd2/WwwSPRFqs8CuAeY6GwowZp/',
+      // [Optional] json 模式默认 POST，不写 method 也行，这里显式写出来
+      method: 'POST',
+      // [Required] 'json'：POST JSON body，Bark 会按 JSON 解析
+      payloadType: 'json',
+      // [Required] $MSG 会被替换成通知正文，例如 "🔴 144 VPS is currently down..."
+      // title 是固定标题，body 是正文；group 用来在 Bark 里分组，不想要就删掉
+      // level：critical 会在静音下也响，active 是默认，timeSensitive 可在专注模式显示，passive 只进通知列表
+      payload: {
+        title: 'UptimeFlare',
+        body: '$MSG',
+        group: 'UptimeFlare',
+        level: 'critical',
+      },
+      // [Optional] 调用 webhook 的超时，毫秒，默认 5000
+      timeout: 10000,
+    },
+
+    // [Optional] 通知里的时区，默认 "Etc/GMT"
     timeZone: 'Asia/Shanghai',
-    // [Optional] grace period in minutes before sending a notification
-    // notification will be sent only if the monitor is down for N continuous checks after the initial failure
-    // if not specified, notification will be sent immediately
+    // [Optional] 宽限期（分钟）：连续挂 N 分钟才发通知，不写就是一挂就发
     gracePeriod: 5,
   },
 }
 
-// You can define multiple maintenances here
-// During maintenance, an alert will be shown at status page
-// Also, related downtime notifications will be skipped (if any)
-// Of course, you can leave it empty if you don't need this feature
-
-// const maintenances: MaintenanceConfig[] = []
-
-const maintenances: MaintenanceConfig[] = [
-  {
-    // [Optional] Monitor IDs to be affected by this maintenance
-    monitors: ['foo_monitor', 'bar_monitor'],
-    // [Optional] default to "Scheduled Maintenance" if not specified
-    title: 'Test Maintenance',
-    // Description of the maintenance, will be shown at status page
-    body: 'This is a test maintenance, server software upgrade',
-    // Start time of the maintenance, in UNIX timestamp or ISO 8601 format
-    start: '2020-01-01T00:00:00+08:00',
-    // [Optional] end time of the maintenance, in UNIX timestamp or ISO 8601 format
-    // if not specified, the maintenance will be considered as on-going
-    end: '2050-01-01T00:00:00+08:00',
-    // [Optional] color of the maintenance alert at status page, default to "yellow"
-    color: 'blue',
-  },
-]
+// 计划维护，没有就留空数组（必须保留这一行，否则部署可能失败）
+const maintenances: MaintenanceConfig[] = []
 
 // Don't edit this line
 export { maintenances, pageConfig, workerConfig }
