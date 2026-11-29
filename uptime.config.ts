@@ -24,10 +24,10 @@ const workerConfig: WorkerConfig = {
       id: 'vps-144',
       name: '144 VPS',
       // TCP 监控只测端口通不通，不测服务本身
-      method: 'TCP_PING',
+      method: 'GET',
       // 改成真实 IP：144.34.224.<后缀>
-      target: '144.34.224.59:443',
-      checkProxy: 'worker://lax',
+      target: 'https://999895.xyz',
+
       timeout: 5000,
     },
     {
@@ -36,7 +36,7 @@ const workerConfig: WorkerConfig = {
       method: 'TCP_PING',
       // 改成真实 IP：104.225.144.<后缀>
       target: '104.225.146.252:443',
-      checkProxy: 'worker://lax',
+
       timeout: 5000,
     },
     
