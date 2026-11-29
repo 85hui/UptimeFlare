@@ -27,6 +27,7 @@ const workerConfig: WorkerConfig = {
       method: 'TCP_PING',
       // 改成真实 IP：144.34.224.<后缀>
       target: '144.34.224.59:443',
+      checkProxy: 'worker://lax',
       timeout: 5000,
     },
     {
@@ -35,6 +36,7 @@ const workerConfig: WorkerConfig = {
       method: 'TCP_PING',
       // 改成真实 IP：104.225.144.<后缀>
       target: '104.225.146.252:443',
+      checkProxy: 'worker://lax',
       timeout: 5000,
     },
     
@@ -69,7 +71,7 @@ const workerConfig: WorkerConfig = {
         title: 'UptimeFlare',
         body: '$MSG',
         group: 'UptimeFlare',
-        level: 'critical',
+        level: 'action',
       },
       // [Optional] 调用 webhook 的超时，毫秒，默认 5000
       timeout: 10000,
