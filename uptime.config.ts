@@ -36,9 +36,9 @@ const workerConfig: WorkerConfig = {
       name: '104 VPS',
       method: 'GET',
       // 改成真实 IP：104.225.144.<后缀>
-      target: 'https://104.225.146.252',
+      target: 'http://104.225.146.252',
       checkProxy: 'worker://apac',
-      expectedCodes: [403],
+      expectedCodes: [304],
       timeout: 5000,
     },
     
