@@ -15,7 +15,7 @@ const pageConfig: PageConfig = {
 const workerConfig: WorkerConfig = {
   // 状态页不想公开就加这个，不加就是公开页
   // 格式：'用户名:密码'，改成你自己的
-  passwordProtection: 'hatbox:dmWuRC8C0dRfa&yYFXn5',
+//  passwordProtection: 'hatbox:dmWuRC8C0dRfa&yYFXn5',
 
   // Define all your monitors here
   monitors: [
